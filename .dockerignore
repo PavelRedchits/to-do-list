@@ -1,0 +1,13 @@
+target/
+.git/
+.idea/
+*.iml
+**/application-local.properties
+**/application-local.properties.example
+Dockerfile
+compose.yaml
+README.md
+.env
+.env.example
+**/application-local.properties*
+HELP.md
