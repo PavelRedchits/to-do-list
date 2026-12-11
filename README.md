@@ -29,13 +29,12 @@ personal task management and role-based admin panel.
 Requirements: Docker Desktop (or Docker Engine + Compose plugin).
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/to-do-list.git
-cd to-do-list
-
-cp .env.example .env        # Windows: copy .env.example .env
+1. git clone https://github.com/PavelRedchits/to-do-list.git
+2. cd to-do-list
+3. cp .env.example .env        # Windows: copy .env.example .env
 # set a password in .env -> POSTGRES_PASSWORD
 
-docker compose up --build
+4. docker compose up --build
 ```
 
 Open http://localhost:8080.
@@ -51,4 +50,38 @@ Stop the app:
 ```bash
 docker compose down       # keep database data
 docker compose down -v    # stop and wipe the database
+```
+
+## Run locally (without Docker)
+
+Requirements: JDK 17 and a running PostgreSQL instance.
+
+1. Create a database, e.g. `todo`.
+2. Copy the local config template and fill in your credentials:
+
+```bash
+cp src/main/resources/application-local.properties.example \
+   src/main/resources/application-local.properties
+```
+
+3. Run:
+
+```bash
+./mvnw spring-boot:run          # Windows: .\mvnw.cmd spring-boot:run
+```
+
+## Configuration
+
+Docker Compose reads values from `.env`:
+
+| Variable            | Description                 | Default |
+|---------------------|-----------------------------|---------|
+| `POSTGRES_DB`       | Database name               | `todo`  |
+| `POSTGRES_USER`     | Database user               | `todo`  |
+| `POSTGRES_PASSWORD` | Database password (required)| —       |
+
+Inside the container these are mapped to standard Spring Boot variables:
+`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
+
+For local runs use `src/main/resources/application-local.properties`.
 
